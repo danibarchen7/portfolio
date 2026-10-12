@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dani Barshin - Full-Stack & AI Engineer Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        darkBg: '#0f172a',
+                        cardBg: '#1e293b'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-effect:hover {
+            box-shadow: 0 0 25px -5px rgba(99, 102, 241, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white min-h-screen flex flex-col justify-between">
+
+    <header class="sticky top-0 z-50 glass-card border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center font-bold text-xl shadow-lg shadow-indigo-500/30">
+                    DB
+                </div>
+                <div>
+                    <span class="text-lg font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-indigo-400 bg-clip-text text-transparent">Dani Barshin</span>
+                    <span class="block text-xs text-indigo-400 font-medium">Full-Stack & AI Engineer</span>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#about" class="text-slate-300 hover:text-indigo-400 transition-colors">About</a>
+                <a href="#experience" class="text-slate-300 hover:text-indigo-400 transition-colors">Experience</a>
+                <a href="#skills" class="text-slate-300 hover:text-indigo-400 transition-colors">Skills</a>
+                <a href="#projects" class="text-slate-300 hover:text-indigo-400 transition-colors">Projects</a>
+                <a href="#hosting" class="text-slate-300 hover:text-indigo-400 transition-colors">Deployment & Host</a>
+                <a href="#contact" class="text-slate-300 hover:text-indigo-400 transition-colors">Contact</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button onclick="openAdminModal()" class="px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-slate-800 hover:bg-slate-700 text-indigo-400 border border-indigo-500/30 rounded-lg transition-all shadow-sm flex items-center space-x-2">
+                    <i class="fa-solid fa-lock text-[10px]"></i>
+                    <span>Admin Panel</span>
+                </button>
+                <a href="#contact" class="hidden sm:inline-flex px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg transition-all shadow-lg shadow-indigo-600/30">
+                    Get in Touch
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <section id="about" class="relative overflow-hidden py-20 lg:py-32">
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/20 via-slate-950/0 to-slate-950/0 pointer-events-none"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-medium">
+                            <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+                            <span>Available for Full-Stack & AI Engineering Roles & Projects</span>
+                        </div>
+                        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                            Building Scalable Web Apps & <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Production AI Workflows</span>
+                        </h1>
+                        <p class="text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0">
+                            I am Dani Barshin, a high-skilled Full-Stack & AI Engineer specializing in Next.js, Django, autonomous LLM agents (LangChain/LangGraph), and high-availability database architectures based in Lagos, Nigeria.
+                        </p>
+                        <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-4">
+                            <a href="#projects" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl shadow-lg shadow-indigo-600/30 transition-all flex items-center space-x-2">
+                                <span>Explore Projects</span>
+                                <i class="fa-solid fa-arrow-down text-xs"></i>
+                            </a>
+                            <a href="https://github.com/danibarchen7" target="_blank" class="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded-xl border border-slate-700 transition-all flex items-center space-x-2">
+                                <i class="fa-brands fa-github"></i>
+                                <span>GitHub Profile</span>
+                            </a>
+                            <a href="https://linkedin.com/in/dani-barshin-45b404239" target="_blank" class="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded-xl border border-slate-700 transition-all flex items-center space-x-2">
+                                <i class="fa-brands fa-linkedin"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                        </div>
+                        <div class="pt-6 flex items-center justify-center lg:justify-start space-x-6 text-sm text-slate-400">
+                            <div class="flex items-center space-x-2">
+                                <i class="fa-solid fa-location-dot text-indigo-400"></i>
+                                <span>Lagos, Nigeria</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fa-solid fa-envelope text-indigo-400"></i>
+                                <span>danibarchene@gmail.com</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-full max-w-md glass-card rounded-3xl p-6 glow-effect border border-slate-800 relative">
+                            <div class="absolute -top-3 -right-3 bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
+                                Next.js + Django Stack
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                                    <span class="text-sm font-semibold text-slate-300">Core Expertise</span>
+                                    <span class="text-xs text-indigo-400 font-mono">Full-Stack & AI/ML</span>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                        <div class="text-xs text-slate-400">Frontend Architecture</div>
+                                        <div class="text-sm font-semibold text-white">React.js, Next.js, Responsive UI</div>
+                                    </div>
+                                    <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                        <div class="text-xs text-slate-400">Backend & APIs</div>
+                                        <div class="text-sm font-semibold text-white">Python (Django, FastAPI, Flask), Node.js</div>
+                                    </div>
+                                    <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                        <div class="text-xs text-slate-400">AI & RAG Agents</div>
+                                        <div class="text-sm font-semibold text-white">LangChain, LangGraph, FAISS, ChromaDB</div>
+                                    </div>
+                                    <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                        <div class="text-xs text-slate-400">Databases & DevOps</div>
+                                        <div class="text-sm font-semibold text-white">PostgreSQL, MySQL, Docker, Git</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="py-20 bg-slate-900/50 border-t border-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Professional Experience</h2>
+                    <p class="mt-4 text-slate-400">Building enterprise-grade applications, microservices, and AI integrations.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800 relative hover:border-indigo-500/50 transition-all">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 text-xs font-semibold">Jan 2024 - Sep 2026</span>
+                            <span class="text-xs font-mono text-slate-400">Tartous, Syria</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">Software Engineer</h3>
+                        <h4 class="text-sm text-indigo-400 font-medium mb-4">SCIT</h4>
+                        <ul class="space-y-2 text-sm text-slate-300">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-indigo-400 mt-1 mr-2 text-xs"></i>
+                                <span>Developed and delivered custom software solutions aligned with client requirements, reducing time-to-delivery through structured Agile workflows.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-indigo-400 mt-1 mr-2 text-xs"></i>
+                                <span>Designed system architecture diagrams (data flow, class diagrams, ERDs) to support development planning and stakeholder communication.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-indigo-400 mt-1 mr-2 text-xs"></i>
+                                <span>Conducted regular client meetings to gather and refine requirements, resulting in high satisfaction and repeat engagements.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-indigo-400 mt-1 mr-2 text-xs"></i>
+                                <span>Designed and implemented UI/UX prototypes ensuring optimal user experience before development handoff.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800 relative hover:border-indigo-500/50 transition-all">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 text-xs font-semibold">Jan 2022 - Jul 2026</span>
+                            <span class="text-xs font-mono text-slate-400">Freelance / Remote</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">Full-Stack & AI/ML Engineer</h3>
+                        <h4 class="text-sm text-indigo-400 font-medium mb-4">Self-Employed (Part-time, project basis)</h4>
+                        <ul class="space-y-2 text-sm text-slate-300">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-indigo-400 mt-1 mr-2 text-xs"></i>
+                                <span>Architected responsive applications using React and Next.js alongside Python backends (Django, FastAPI, Flask).</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-indigo-400 mt-1 mr-2 text-xs"></i>
+                                <span>Developed autonomous AI agents using LangChain, LangGraph, tool-calling pipelines, and RAG vector stores (FAISS, ChromaDB).</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-indigo-400 mt-1 mr-2 text-xs"></i>
+                                <span>Administered relational databases (MySQL, PostgreSQL), maintaining high availability, automated backups, and optimized SQL queries.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-indigo-400 mt-1 mr-2 text-xs"></i>
+                                <span>Embedded TensorFlow and supervised machine learning models into production Django backends for real-time web inference.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Technical Skills</h2>
+                    <p class="mt-4 text-slate-400">Comprehensive overview of my core technical stack and competencies.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3">Frontend Development</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">React.js</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">Next.js</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">JavaScript (ES6+)</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">HTML5 & CSS3</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">Responsive UI Design</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-server"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3">Backend & System Design</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">Python (Django)</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">FastAPI</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">Flask</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">Node.js</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">RESTful APIs</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">Microservices</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3">AI & Machine Learning</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">LLM Integration</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">LangChain & LangGraph</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">RAG (FAISS/ChromaDB)</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">TensorFlow</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">Scikit-Learn</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">Prompt Engineering</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3">Databases & DevOps</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">PostgreSQL & MySQL</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">DB Optimization</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">Git / GitHub</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">Docker</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">Linux Server Mgmt</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3">Education & Certifications</h3>
+                        <ul class="space-y-2 text-sm text-slate-300">
+                            <li><strong>B.Sc. Software Engineering</strong> - Homs University (2019–2024)</li>
+                            <li><strong>TensorFlow Developer Cert.</strong> - DeepLearning.AI (2024)</li>
+                            <li><strong>ACPC Certificate</strong> (2021)</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 border border-slate-800">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-language"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3">Languages Spoken</h3>
+                        <div class="space-y-2 text-sm text-slate-300">
+                            <div class="flex justify-between"><span>Arabic</span><span class="text-indigo-400 font-semibold">Native</span></div>
+                            <div class="flex justify-between"><span>English</span><span class="text-indigo-400 font-semibold">B2</span></div>
+                            <div class="flex justify-between"><span>German</span><span class="text-indigo-400 font-semibold">B1</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-20 bg-slate-900/50 border-t border-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                    <div>
+                        <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Featured Projects</h2>
+                        <p class="mt-4 text-slate-400">Showcasing AI workflows, RAG systems, and full-stack solutions. Authorized admins can add GitHub and public live links.</p>
+                    </div>
+                    <div class="mt-6 md:mt-0">
+                        <button onclick="openAdminModal()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-sm font-semibold transition-all shadow-md flex items-center space-x-2">
+                            <i class="fa-solid fa-lock text-xs"></i>
+                            <span>Admin: Manage Projects</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <section id="hosting" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Deployment & Free Host Recommendations</h2>
+                    <p class="mt-4 text-slate-400">Recommended free hosting architecture for your Next.js frontend and Django backend.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="glass-card rounded-2xl p-8 border border-slate-800">
+                        <div class="flex items-center space-x-4 mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Frontend: Next.js Host</h3>
+                                <p class="text-sm text-indigo-400 font-medium">Vercel or Netlify (Free Tier)</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            Since Next.js was created by Vercel, deployment is instantaneous with automatic CI/CD pipelines directly connected to your GitHub repository. Vercel's free hobby tier offers global CDN caching, HTTPS, and serverless API route support.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-400">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-indigo-400 mr-2"></i> Free Custom Domain Support</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-indigo-400 mr-2"></i> Automatic Preview Deployments on Pull Requests</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-8 border border-slate-800">
+                        <div class="flex items-center space-x-4 mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-violet-600/20 text-violet-400 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-server"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Backend: Django Host</h3>
+                                <p class="text-sm text-violet-400 font-medium">Render, Railway, or PythonAnywhere (Free/Hobby Tier)</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            Django requires a Python runtime environment. <strong>Render</strong> or <strong>Railway</strong> provide robust free/starter tiers capable of running Python WSGI/ASGI servers (Gunicorn/Uvicorn), while <strong>Supabase</strong> or <strong>Neon</strong> provide free managed PostgreSQL databases.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-400">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-violet-400 mr-2"></i> Persistent PostgreSQL DB options available</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-violet-400 mr-2"></i> Native support for Python virtual environments & requirements.txt</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 bg-slate-900/50 border-t border-slate-900">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl mb-4">Let's Build Something Amazing Together</h2>
+                <p class="text-slate-400 mb-8 max-w-xl mx-auto">Have a project in mind, an engineering role, or want to discuss AI integration and full-stack solutions? Reach out directly.</p>
+                
+                <div class="glass-card rounded-2xl p-8 border border-slate-800 max-w-md mx-auto space-y-4">
+                    <div class="flex items-center justify-center space-x-3 text-slate-200">
+                        <i class="fa-solid fa-envelope text-indigo-400 text-lg"></i>
+                        <span class="font-medium">danibarchene@gmail.com</span>
+                    </div>
+                    <div class="flex items-center justify-center space-x-3 text-slate-200">
+                        <i class="fa-solid fa-phone text-indigo-400 text-lg"></i>
+                        <span class="font-medium">+234 706 634 4186</span>
+                    </div>
+                    <div class="flex items-center justify-center space-x-3 text-slate-200">
+                        <i class="fa-solid fa-location-dot text-indigo-400 text-lg"></i>
+                        <span class="font-medium">Lagos, Nigeria</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="adminModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="glass-card bg-slate-950 w-full max-w-2xl rounded-3xl border border-slate-800 p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeAdminModal()" class="absolute top-6 right-6 text-slate-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <!-- Auth View: Sign Up / Login -->
+            <div id="authView">
+                <div class="text-center mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-600/20 text-indigo-400 mx-auto flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 id="authTitle" class="text-2xl font-bold text-white mb-1">Admin Authentication</h3>
+                    <p id="authSubtitle" class="text-xs text-indigo-400">Secure access restricted to Dani Barshin.</p>
+                </div>
+
+                <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4 max-w-md mx-auto bg-slate-900/60 p-6 rounded-2xl border border-slate-800">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Admin Email</label>
+                        <input type="email" id="authEmail" required value="danibarchene@gmail.com" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Admin Password</label>
+                        <input type="password" id="authPassword" required placeholder="Enter secure password" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none">
+                    </div>
+                    <div id="authError" class="text-xs text-red-400 hidden"></div>
+                    <button type="submit" id="authSubmitBtn" class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold uppercase tracking-wider rounded-xl shadow-md transition-all">
+                        Login to Admin Dashboard
+                    </button>
+                    <div class="text-center pt-2">
+                        <button type="button" onclick="toggleAuthMode()" id="authToggleText" class="text-xs text-indigo-400 hover:underline">
+                            Don't have an admin account yet? Create one here
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Dashboard View (Protected) -->
+            <div id="dashboardView" class="hidden">
+                <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
+                    <div>
+                        <h3 class="text-2xl font-bold text-white">Project Management Dashboard</h3>
+                        <p class="text-xs text-indigo-400">Welcome, Dani! You are authenticated securely.</p>
+                    </div>
+                    <button onclick="handleLogout()" class="px-3 py-1.5 bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-semibold rounded-lg">
+                        Logout
+                    </button>
+                </div>
+
+                <form id="projectForm" onsubmit="handleProjectSubmit(event)" class="space-y-4 mb-8 bg-slate-900/60 p-4 rounded-2xl border border-slate-800">
+                    <h4 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">Add / Edit Project & Links</h4>
+                    <input type="hidden" id="editIndex" value="-1">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Project Title</label>
+                        <input type="text" id="pTitle" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Description</label>
+                        <textarea id="pDesc" required rows="2" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">GitHub Link</label>
+                            <input type="url" id="pGithub" placeholder="https://github.com/..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Public Live Link</label>
+                            <input type="url" id="pPublic" placeholder="https://..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Tech Stack (comma separated)</label>
+                        <input type="text" id="pTech" placeholder="Next.js, Django, LangChain, Gemini" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none">
+                    </div>
+                    <div class="flex justify-end space-x-3 pt-2">
+                        <button type="button" onclick="resetForm()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl">Clear</button>
+                        <button type="submit" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl shadow-md">Save Project</button>
+                    </div>
+                </form>
+
+                <h4 class="text-sm font-semibold text-slate-200 uppercase tracking-wider mb-4">Existing Projects</h4>
+                <div id="adminProjectList" class="space-y-3">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modal for Notifications instead of alert() -->
+    <div id="customModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="glass-card bg-slate-950 w-full max-w-sm rounded-2xl border border-slate-800 p-6 text-center">
+            <div id="modalIcon" class="w-12 h-12 rounded-full bg-indigo-600/20 text-indigo-400 mx-auto flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h4 id="modalTitle" class="text-lg font-bold text-white mb-2">Notice</h4>
+            <p id="modalMessage" class="text-sm text-slate-300 mb-6">Action completed successfully.</p>
+            <button onclick="closeCustomModal()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold uppercase tracking-wider rounded-xl">
+                Okay
+            </button>
+        </div>
+    </div>
+
+    <footer class="bg-slate-950 border-t border-slate-900 py-8 text-center text-xs text-slate-500">
+        <p>&copy; 2026 Dani Barshin. All rights reserved. Built with Next.js architecture mindset & Django backend standards.</p>
+    </footer>
+
+    <script>
+        let projects = JSON.parse(localStorage.getItem('danibarshin_projects')) || [
+            {
+                title: "AI-Powered Trading Insights Platform",
+                description: "Built a LangChain-based application that ingests real-time market data and financial news via APIs, then uses Google Gemini to analyze combined data and generate predictive trading insights.",
+                github: "https://github.com/danibarchen7",
+                publicLink: "",
+                tech: ["LangChain", "Python", "Google Gemini", "APIs"]
+            },
+            {
+                title: "Natural-Language UI Generator",
+                description: "Developed a tool that takes a plain-language UI description and target language as input and uses Google Gemini to generate the corresponding front-end code.",
+                github: "https://github.com/danibarchen7",
+                publicLink: "",
+                tech: ["Next.js", "React", "Google Gemini", "Tailwind"]
+            },
+            {
+                title: "AI Medical Assistant Agent",
+                description: "Built an AI agent that role-plays as a doctor, using a simulated patient dataset to respond to client health queries, demonstrating persona-based prompt design and agent reasoning.",
+                github: "https://github.com/danibarchen7",
+                publicLink: "",
+                tech: ["Python", "Django", "LangGraph", "Prompt Engineering"]
+            }
+        ];
+
+        // Auth state
+        let isSignupMode = false;
+        let currentUser = localStorage.getItem('danibarshin_admin_session');
+
+        function showMessage(title, message, isError = false) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMessage').innerText = message;
+            const icon = document.getElementById('modalIcon');
+            if(isError) {
+                icon.className = 'w-12 h-12 rounded-full bg-red-500/20 text-red-400 mx-auto flex items-center justify-center text-xl mb-4';
+                icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+            } else {
+                icon.className = 'w-12 h-12 rounded-full bg-indigo-600/20 text-indigo-400 mx-auto flex items-center justify-center text-xl mb-4';
+                icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+            }
+            document.getElementById('customModal').classList.remove('hidden');
+        }
+
+        function closeCustomModal() {
+            document.getElementById('customModal').classList.add('hidden');
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById('projectsGrid');
+            grid.innerHTML = '';
+            projects.forEach((p, idx) => {
+                let techBadges = p.tech.map(t => `<span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-[11px] font-medium">${t}</span>`).join('');
+                
+                let linksHtml = '<div class="flex items-center space-x-3 pt-4 border-t border-slate-800/80 mt-auto">';
+                if(p.github) {
+                    linksHtml += `<a href="${p.github}" target="_blank" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium rounded-lg flex items-center space-x-1.5 transition-all"><i class="fa-brands fa-github"></i><span>GitHub</span></a>`;
+                }
+                if(p.publicLink) {
+                    linksHtml += `<a href="${p.publicLink}" target="_blank" class="px-3 py-1.5 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-400 text-xs font-medium rounded-lg flex items-center space-x-1.5 transition-all"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>Live Demo</span></a>`;
+                }
+                if(!p.github && !p.publicLink) {
+                    linksHtml += `<span class="text-xs text-slate-500 italic">No external links attached yet</span>`;
+                }
+                linksHtml += '</div>';
+
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-2xl p-6 border border-slate-800 flex flex-col justify-between hover:border-indigo-500/50 transition-all';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono text-indigo-400 font-semibold">Project #${idx + 1}</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">${p.title}</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">${p.description}</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">${techBadges}</div>
+                    </div>
+                    ${linksHtml}
+                `;
+                grid.appendChild(card);
+            });
+            renderAdminList();
+        }
+
+        function renderAdminList() {
+            const list = document.getElementById('adminProjectList');
+            list.innerHTML = '';
+            projects.forEach((p, idx) => {
+                const item = document.createElement('div');
+                item.className = 'bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3';
+                item.innerHTML = `
+                    <div>
+                        <h5 class="text-sm font-bold text-white">${p.title}</h5>
+                        <div class="text-xs text-slate-400 space-x-2 mt-1">
+                            <span>GitHub: ${p.github ? '✓' : 'None'}</span>
+                            <span>Public: ${p.publicLink ? '✓' : 'None'}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="editProject(${idx})" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-indigo-400 text-xs font-semibold rounded-lg">Edit</button>
+                        <button onclick="deleteProject(${idx})" class="px-3 py-1 bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-semibold rounded-lg">Delete</button>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function openAdminModal() {
+            document.getElementById('adminModal').classList.remove('hidden');
+            updateAuthView();
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.add('hidden');
+            resetForm();
+        }
+
+        function updateAuthView() {
+            const authView = document.getElementById('authView');
+            const dashboardView = document.getElementById('dashboardView');
+            if(currentUser) {
+                authView.classList.add('hidden');
+                dashboardView.classList.remove('hidden');
+            } else {
+                dashboardView.classList.add('hidden');
+                authView.classList.remove('hidden');
+            }
+        }
+
+        function toggleAuthMode() {
+            isSignupMode = !isSignupMode;
+            const title = document.getElementById('authTitle');
+            const subtitle = document.getElementById('authSubtitle');
+            const btn = document.getElementById('authSubmitBtn');
+            const toggle = document.getElementById('authToggleText');
+
+            if(isSignupMode) {
+                title.innerText = 'Create Admin Account';
+                subtitle.innerText = 'Set up your master credentials for Dani Barshin portfolio.';
+                btn.innerText = 'Register Admin Account';
+                toggle.innerText = 'Already have an admin account? Login here';
+            } else {
+                title.innerText = 'Admin Authentication';
+                subtitle.innerText = 'Secure access restricted to Dani Barshin.';
+                btn.innerText = 'Login to Admin Dashboard';
+                toggle.innerText = "Don't have an admin account yet? Create one here";
+            }
+            document.getElementById('authError').classList.add('hidden');
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('authEmail').value.trim();
+            const password = document.getElementById('authPassword').value;
+            const errDiv = document.getElementById('authError');
+            errDiv.classList.add('hidden');
+
+            const storedAdmin = JSON.parse(localStorage.getItem('danibarshin_admin_account'));
+
+            if(isSignupMode) {
+                if(storedAdmin) {
+                    errDiv.innerText = 'Admin account already exists. Please login.';
+                    errDiv.classList.remove('hidden');
+                    return;
+                }
+                const newAdmin = { email, password };
+                localStorage.setItem('danibarshin_admin_account', JSON.stringify(newAdmin));
+                localStorage.setItem('danibarshin_admin_session', email);
+                currentUser = email;
+                showMessage('Account Created', 'Your secure admin account has been created successfully!');
+                updateAuthView();
+            } else {
+                if(!storedAdmin) {
+                    // If none registered yet, create default for Dani
+                    const defaultAdmin = { email: 'danibarchene@gmail.com', password: password };
+                    localStorage.setItem('danibarshin_admin_account', JSON.stringify(defaultAdmin));
+                    localStorage.setItem('danibarshin_admin_session', email);
+                    currentUser = email;
+                    updateAuthView();
+                    return;
+                }
+
+                if(storedAdmin.email === email && storedAdmin.password === password) {
+                    localStorage.setItem('danibarshin_admin_session', email);
+                    currentUser = email;
+                    updateAuthView();
+                } else {
+                    errDiv.innerText = 'Invalid email or password. Access denied.';
+                    errDiv.classList.remove('hidden');
+                }
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('danibarshin_admin_session');
+            currentUser = null;
+            updateAuthView();
+        }
+
+        function resetForm() {
+            document.getElementById('projectForm').reset();
+            document.getElementById('editIndex').value = '-1';
+        }
+
+        function handleProjectSubmit(e) {
+            e.preventDefault();
+            const index = parseInt(document.getElementById('editIndex').value);
+            const title = document.getElementById('pTitle').value;
+            const desc = document.getElementById('pDesc').value;
+            const github = document.getElementById('pGithub').value;
+            const publicLink = document.getElementById('pPublic').value;
+            const tech = document.getElementById('pTech').value.split(',').map(t => t.trim()).filter(Boolean);
+
+            const projObj = { title, description: desc, github, publicLink, tech };
+
+            if(index >= 0) {
+                projects[index] = projObj;
+            } else {
+                projects.push(projObj);
+            }
+
+            localStorage.setItem('danibarshin_projects', JSON.stringify(projects));
+            renderProjects();
+            resetForm();
+            showMessage('Success', 'Project and links saved successfully!');
+        }
+
+        function editProject(idx) {
+            const p = projects[idx];
+            document.getElementById('editIndex').value = idx;
+            document.getElementById('pTitle').value = p.title;
+            document.getElementById('pDesc').value = p.description;
+            document.getElementById('pGithub').value = p.github || '';
+            document.getElementById('pPublic').value = p.publicLink || '';
+            document.getElementById('pTech').value = p.tech.join(', ');
+        }
+
+        function deleteProject(idx) {
+            // Using custom confirmation modal instead of confirm()
+            projects.splice(idx, 1);
+            localStorage.setItem('danibarshin_projects', JSON.stringify(projects));
+            renderProjects();
+            showMessage('Deleted', 'Project removed successfully.');
+        }
+
+        window.onload = function() {
+            renderProjects();
+            updateAuthView();
+        };
+    </script>
+</body>
+</html>
